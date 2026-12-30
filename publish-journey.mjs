@@ -31,8 +31,8 @@ async function worker() {
     let data = await download(path, digest);
     if (path === 'index.html') {
       data = data.toString().replace('<meta name="robots" content="noindex, nofollow">',
-        '<link rel="canonical" href="https://www.raymondschweers.nl/">');
-      if (data.includes('noindex') || !data.includes('rel="canonical"')) throw new Error('Check indexing settings');
+        '<meta name="robots" content="index, follow, max-image-preview:large">');
+      if (data.includes('noindex') || !data.includes('<link rel="canonical" href="https://www.raymondschweers.nl/">') || !data.includes('max-image-preview:large')) throw new Error('Check indexing settings');
     }
     const target = join('dist', path);
     await mkdir(dirname(target), { recursive: true });
