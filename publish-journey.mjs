@@ -9,7 +9,8 @@ const pending = Object.entries(files);
 if (!files['index.html'] || !files['app.webmanifest']) throw new Error('Incomplete Journey manifest');
 
 async function download(path, digest) {
-  const url = new URL(path.replace(/(^|\/)index\.html$/, '$1') || '/', origin);
+  // Pages redirects HTML paths to clean URLs. GitHub needs the explicit filename.
+  const url = new URL(path === '404.html' ? '/404' : path.replace(/(^|\/)index\.html$/, '$1') || '/', origin);
   for (let attempt = 0; ; attempt++) {
     try {
       const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30000) });
